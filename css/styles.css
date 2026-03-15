@@ -1,0 +1,511 @@
+﻿:root {
+    --bg-top: #de9db6;
+    --bg-middle: #efb8b1;
+    --bg-bottom: #f4c68a;
+    --text-main: #fff7ec;
+    --text-muted: rgba(255, 247, 236, 0.82);
+    --shadow: rgba(27, 16, 14, 0.22);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+        radial-gradient(circle at 50% 60%, rgba(255, 215, 145, 0.3), transparent 28%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-middle) 45%, var(--bg-bottom) 100%);
+    color: var(--text-main);
+}
+
+img {
+    display: block;
+    max-width: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+.page {
+    min-height: 100vh;
+}
+
+.hero {
+    position: relative;
+    height: 320vh;
+}
+
+.scene {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #d99bb6 0%, #e7a8b2 48%, #f3c685 100%);
+}
+
+.scene__sky {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 58%, rgba(255, 216, 125, 0.68), transparent 21%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 32%);
+}
+
+.scene__layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    will-change: transform, filter;
+}
+
+.scene__layer--pattern {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    left: 0;
+    transform: none;
+    z-index: 1;
+    mix-blend-mode: soft-light;
+    opacity: 0.22;
+}
+
+.scene__layer--sun-light {
+    top: 50%;
+    left: 50%;
+    width: min(48vw, 540px);
+    opacity: 0.9;
+    transform: translate(-50%, -50%);
+    z-index: 9;
+}
+
+.scene__layer--sun {
+    top: 50%;
+    left: 50%;
+    width: min(18vw, 210px);
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.scene__layer--cloud-left {
+    top: 18vh;
+    left: 35%;
+    width: min(33vw, 360px);
+    z-index: 6;
+}
+
+.scene__layer--cloud-right {
+    top: 23vh;
+    left: 65%;
+    width: min(37vw, 400px);
+    z-index: 5;
+}
+
+.scene__layer--trees-back {
+    bottom: 0;
+    width: 100%;
+    min-width: 920px;
+    opacity: 0.8;
+    z-index: 3;
+}
+
+.scene__layer--krona-left {
+    left: 0;
+    bottom: -10vh;
+    width: min(46vw, 580px);
+    transform: none;
+    z-index: 7;
+}
+
+.scene__layer--krona-right {
+    left: auto;
+    right: 0;
+    bottom: -10vh;
+    width: min(46vw, 580px);
+    transform: none;
+    z-index: 8;
+}
+
+.scene__layer--trees-front {
+    bottom: 0;
+    width: 100%;
+    min-width: 920px;
+    z-index: 4;
+}
+
+.scene__layer--hill {
+    bottom: 0;
+    width: 100%;
+    min-width: 1080px;
+    z-index: 10;
+}
+
+.scene__deer {
+    position: absolute;
+    left: 50%;
+    bottom: 4vh;
+    z-index: 11;
+    transform: translateX(-50%);
+    will-change: transform, opacity;
+}
+
+.hero__content {
+    position: fixed;
+    inset: auto 0 8vh;
+    z-index: 10;
+    width: min(92vw, 760px);
+    margin: 0 auto;
+    padding: 0 1rem;
+    text-align: center;
+    text-shadow: 0 8px 24px var(--shadow);
+    display: none;
+}
+
+.hero__eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.hero__title {
+    margin: 0;
+    font-size: clamp(2.6rem, 8vw, 5.8rem);
+    line-height: 0.95;
+    font-weight: 600;
+}
+
+.hero__text {
+    width: min(100%, 620px);
+    margin: 1rem auto 0;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+.scroll-space {
+    position: relative;
+    height: 100%;
+    z-index: 2;
+}
+
+.pattern-section {
+    position: relative;
+    z-index: 3;
+    height: 700px;
+    background:
+        linear-gradient(rgba(16, 12, 10, 0.22), rgba(16, 12, 10, 0.22)),
+        url("../img/pattern.png") center center / cover no-repeat;
+}
+
+.pattern-section__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    height: 100%;
+    padding: 2rem;
+}
+
+.pattern-section__title {
+    margin: 0;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    color: var(--text-main);
+    text-shadow: 0 8px 24px var(--shadow);
+}
+
+.deer {
+    position: relative;
+    width: min(33vw, 360px);
+    aspect-ratio: 916 / 1800;
+    transform-origin: 50% 100%;
+    will-change: transform;
+}
+
+.deer__part {
+    position: absolute;
+    display: block;
+    width: 65%;
+    height: auto;
+}
+
+.deer__body {
+    inset: auto 0 0 0;
+    z-index: 1;
+}
+
+.deer__tail {
+    width: 8%;
+    left: 0%;
+    top: 45%;
+    z-index: 0;
+}
+
+.deer__head-group {
+    position: absolute;
+    width: 70%;
+    left: 30%;
+    top: -2%;
+    aspect-ratio: 626 / 930;
+    z-index: 2;
+    transform-origin: 28% 78%;
+    will-change: transform;
+}
+
+.deer__head {
+    width: 100%;
+    left: 0;
+    bottom: 0%;
+    z-index: 4;
+    transform-origin: 34% 72%;
+    will-change: transform;
+}
+
+.deer__ear--left {
+    width: 69%;
+    left: -49%;
+    top: 4%;
+    z-index: 1;
+}
+
+.deer__ear--right {
+    width: 50%;
+    right: 7%;
+    top: -6%;
+    z-index: 1;
+}
+
+.deer__horn--left {
+    width: 10%;
+    left: 18%;
+    top: 4%;
+    z-index: 2;
+}
+
+.deer__horn--right {
+    width: 8%;
+    left: 35%;
+    top: 9%;
+    z-index: 2;
+}
+
+.deer__brow--left {
+    width: 16%;
+    left: 17%;
+    top: 20%;
+    z-index: 6;
+}
+
+.deer__brow--right {
+    width: 9%;
+    left: 41%;
+    top: 19%;
+    z-index: 6;
+}
+
+.deer__eye {
+    position: absolute;
+    z-index: 7;
+    overflow: hidden;
+    transform-origin: 50% 46%;
+    will-change: transform;
+}
+
+.deer__eye--left {
+    width: 20%;
+    left: 14%;
+    top: 27%;
+    aspect-ratio: 123 / 145;
+}
+
+.deer__eye--right {
+    width: 16%;
+    left: 45%;
+    top: 27%;
+    aspect-ratio: 104 / 124;
+}
+
+.deer__eye-white {
+    inset: 0;
+    width: 100%;
+    transform-origin: 50% 48%;
+    will-change: transform;
+}
+
+.deer__eye-apple {
+    width: 68%;
+    left: 13%;
+    top: 28%;
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+
+.deer__eye-glare {
+    width: 24%;
+    left: 24%;
+    top: 37%;
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+
+.deer__nostril--left {
+    width: 20%;
+    right: 50%;
+    bottom: 25%;
+    z-index: 6;
+}
+
+.deer__nostril--right {
+    width: 16%;
+    right: 15%;
+    bottom: 26%;
+    z-index: 6;
+}
+
+.deer__mouth {
+    width: 18%;
+    left: 22%;
+    bottom: 10%;
+    z-index: 6;
+    transform-origin: 70% 40%;
+    will-change: transform;
+}
+
+.deer__tail,
+.deer__horn,
+.deer__ear,
+.deer__brow,
+.deer__nostril {
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deer,
+    .deer__head-group,
+    .deer__head,
+    .deer__eye,
+    .deer__eye-white,
+    .deer__eye-apple,
+    .deer__eye-glare,
+    .deer__mouth,
+    .deer__tail,
+    .deer__horn,
+    .deer__ear,
+    .deer__brow,
+    .deer__nostril {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .scene__layer--sun-light {
+        top: 50%;
+        width: min(72vw, 520px);
+    }
+
+    .scene__layer--sun {
+        top: 50%;
+        width: min(30vw, 190px);
+    }
+
+    .scene__layer--cloud-left {
+        top: 18vh;
+        left: 32%;
+        width: min(42vw, 300px);
+    }
+
+    .scene__layer--cloud-right {
+        top: 24vh;
+        left: 68%;
+        width: min(45vw, 320px);
+    }
+
+    .scene__layer--krona-left {
+        left: 0;
+        bottom: -4vh;
+        width: min(62vw, 440px);
+    }
+
+    .scene__layer--krona-right {
+        right: 0;
+        bottom: -4vh;
+        width: min(62vw, 440px);
+    }
+
+    .scroll-space {
+        height: 100%;
+    }
+
+    .deer {
+        width: min(42vw, 320px);
+    }
+}
+
+@media (max-width: 600px) {
+    .scene__layer--trees-back,
+    .scene__layer--trees-front,
+    .scene__layer--hill {
+        width: auto;
+        min-width: 0;
+        height: auto;
+    }
+
+    .scene__layer--trees-back {
+        width: 170%;
+        bottom: 0;
+    }
+
+    .scene__layer--trees-front {
+        width: 170%;
+        bottom: 0;
+    }
+
+    .scene__layer--hill {
+        width: 165%;
+        bottom: -1vh;
+    }
+
+    .scene__deer {
+        bottom: 8vh;
+    }
+
+    .scene__layer--krona-left {
+        left: 0;
+        bottom: 2vh;
+        width: 82vw;
+    }
+
+    .scene__layer--krona-right {
+        right: 0;
+        bottom: 2vh;
+        width: 82vw;
+    }
+
+    .pattern-section {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .pattern-section__inner {
+        gap: 1.5rem;
+        padding: 3rem 1.25rem;
+    }
+
+    .deer {
+        width: min(58vw, 250px);
+    }
+}

@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tonkonojka</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="scene" aria-hidden="true">
+        <div class="scene__sky"></div>
+        <img class="scene__layer scene__layer--pattern" src="img/pattern.png" alt="" />
+        <img class="scene__layer scene__layer--sun-light" src="img/sun-light.png" alt="" />
+        <img class="scene__layer scene__layer--sun" src="img/sun.png" alt="" />
+        <img class="scene__layer scene__layer--cloud-left" src="img/clouds-left.png" alt="" />
+        <img class="scene__layer scene__layer--cloud-right" src="img/clouds-right.png" alt="" />
+        <img class="scene__layer scene__layer--krona-left" src="img/krona_left.png" alt="" />
+        <img class="scene__layer scene__layer--krona-right" src="img/krona_right.png" alt="" />
+        <img class="scene__layer scene__layer--hill" src="img/hill.png" alt="" />
+        <img class="scene__layer scene__layer--trees-front" src="img/trees-front.png" alt="" />
+        <img class="scene__layer scene__layer--trees-back" src="img/trees-back.png" alt="" />
+        <div class="scene__deer">
+          <div class="deer" role="img" aria-label="Персонаж олененок, собранный из отдельных частей">
+            <img class="deer__part deer__tail" src="img/body/tail.png" alt="" />
+            <img class="deer__part deer__body" src="img/body/body.png" alt="" />
+
+            <div class="deer__head-group">
+              <img class="deer__part deer__ear deer__ear--left" src="img/body/ear-right.png" alt="" />
+              <img class="deer__part deer__ear deer__ear--right" src="img/body/ear-left.png" alt="" />
+              <img class="deer__part deer__horn deer__horn--left" src="img/body/horn-right.png" alt="" />
+              <img class="deer__part deer__horn deer__horn--right" src="img/body/horn-left.png" alt="" />
+              <img class="deer__part deer__head" src="img/body/head.png" alt="" />
+              <img class="deer__part deer__brow deer__brow--left" src="img/body/brow-right.png" alt="" />
+              <img class="deer__part deer__brow deer__brow--right" src="img/body/brow-left.png" alt="" />
+
+              <div class="deer__eye deer__eye--left">
+                <img class="deer__part deer__eye-white" src="img/body/eye-white-right.png" alt="" />
+                <img class="deer__part deer__eye-apple" src="img/body/eye-apple-right.png" alt="" />
+                <img class="deer__part deer__eye-glare" src="img/body/eye-glare-right.png" alt="" />
+              </div>
+
+              <div class="deer__eye deer__eye--right">
+                <img class="deer__part deer__eye-white" src="img/body/eye-white-left.png" alt="" />
+                <img class="deer__part deer__eye-apple" src="img/body/eye-apple-left.png" alt="" />
+                <img class="deer__part deer__eye-glare" src="img/body/eye-glare-left.png" alt="" />
+              </div>
+
+              <img class="deer__part deer__nostril deer__nostril--left" src="img/body/nostril-right.png" alt="" />
+              <img class="deer__part deer__nostril deer__nostril--right" src="img/body/nostril-left.png" alt="" />
+              <img class="deer__part deer__mouth" src="img/body/mouth.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">Tonkonojka</p>
+        <h1 class="hero__title">��� ������� ��� ���������</h1>
+        <p class="hero__text">
+          ��������� ���� ����� ������ ���������� � ���� ����������� � ��������� � ������ �����������.
+        </p>
+      </div>
+
+      <div class="scroll-space" aria-hidden="true"></div>
+    </section>
+
+    <section class="pattern-section">
+      <div class="pattern-section__inner">
+        <h2 class="pattern-section__title">Вторая секция</h2>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
